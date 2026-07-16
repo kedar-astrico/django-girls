@@ -3,6 +3,7 @@ import { getPosts } from "@/lib/api";
 
 export default async function BlogsPage() {
   const posts = await getPosts();
+  console.log(posts);
 
   return (
     <div className="flex flex-1 justify-center bg-zinc-50 dark:bg-black">
@@ -28,7 +29,7 @@ export default async function BlogsPage() {
             {posts.map((post) => (
               <li key={post.id}>
                 <Link
-                  href={`/post/${post.id}`}
+                  href={`/blogs/${post.id}`}
                   className="block rounded-xl border border-black/8 bg-white p-5 transition-colors hover:border-black/20 dark:border-white/[.145] dark:bg-zinc-950 dark:hover:border-white/30"
                 >
                   <h2 className="text-xl font-medium text-black dark:text-zinc-50">

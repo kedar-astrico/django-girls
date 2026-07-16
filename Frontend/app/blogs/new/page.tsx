@@ -44,7 +44,10 @@ export default function NewBlogPage() {
             </p>
           )}
           <div className="flex flex-col gap-1">
-            <label htmlFor="title" className="text-sm text-zinc-600 dark:text-zinc-400">
+            <label
+              htmlFor="title"
+              className="text-sm text-zinc-600 dark:text-zinc-400"
+            >
               Title
             </label>
             <input
@@ -57,7 +60,10 @@ export default function NewBlogPage() {
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label htmlFor="text" className="text-sm text-zinc-600 dark:text-zinc-400">
+            <label
+              htmlFor="text"
+              className="text-sm text-zinc-600 dark:text-zinc-400"
+            >
               Text
             </label>
             <textarea

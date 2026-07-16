@@ -30,9 +30,7 @@ def post_list(request):
     #     return JsonResponse({"error": "Authentication required"}, status=401)
 
     if request.method == "GET":
-        posts = Post.objects.filter(published_date__lte=timezone.now()).order_by(
-            "published_date"
-        )
+        posts = Post.objects.order_by("published_date")
         return JsonResponse({"posts": [_serialize(post) for post in posts]})
 
     try:

@@ -21,14 +21,14 @@ async function parseError(res: Response): Promise<string> {
 }
 
 export async function getPosts(): Promise<Post[]> {
-  const res = await fetch(`${API_URL}/post/`, { cache: "no-store" });
+  const res = await fetch(`${API_URL}/api/`, { cache: "no-store" });
   if (!res.ok) throw new ApiError(await parseError(res), res.status);
   const data = await res.json();
   return data.posts;
 }
 
 export async function getPost(id: string): Promise<Post | null> {
-  const res = await fetch(`${API_URL}/post/${id}/`, { cache: "no-store" });
+  const res = await fetch(`${API_URL}/api/${id}/`, { cache: "no-store" });
   if (res.status === 404) return null;
   if (!res.ok) throw new ApiError(await parseError(res), res.status);
   const data = await res.json();
@@ -40,7 +40,7 @@ export async function createPost(input: {
   text: string;
   published_at?: string;
 }): Promise<Post> {
-  const res = await fetch(`${API_URL}/post/`, {
+  const res = await fetch(`${API_URL}/api/`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(input),

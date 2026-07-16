@@ -21,6 +21,6 @@ from django.contrib import admin
 from django.urls import path, include
 
 urlpatterns = [
+    path("api/", include("blog.urls")),  # must come first
     path("admin/", admin.site.urls),
-    path("post/", include("blog.urls")),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
