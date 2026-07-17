@@ -24,7 +24,7 @@ export default function NewBlogPage() {
           ? new Date(publishedAt).toISOString()
           : undefined,
       });
-      router.push(`/blogs/${post.id}`);
+      router.push(`/blogs/view?id=${post.id}`);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Something went wrong");
       setSubmitting(false);
