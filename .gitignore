@@ -1,3 +1,4 @@
 Backend/mysite/.env
 **/__pycache__/
 *.py[cod]
+Backend/myenv/
